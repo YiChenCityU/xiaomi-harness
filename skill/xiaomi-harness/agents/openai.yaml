@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xiaomi Harness"
+  short_description: "Control a real Xiaomi phone from its Mac mirror"
+  default_prompt: "Use $xiaomi-harness to inspect and safely control my Xiaomi phone."
