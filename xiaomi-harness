@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+SELF="$0"
+while [ -L "$SELF" ]; do
+    LINK="$(readlink "$SELF")"
+    case "$LINK" in
+        /*) SELF="$LINK" ;;
+        *) SELF="$(dirname -- "$SELF")/$LINK" ;;
+    esac
+done
+ROOT="$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd)"
+SOURCE="$ROOT/xiaomi-harness.swift"
+BINARY="$ROOT/.build/xiaomi-harness"
+
+if [ ! -x "$BINARY" ] || [ "$SOURCE" -nt "$BINARY" ]; then
+    mkdir -p "$ROOT/.build"
+    xcrun swiftc -O "$SOURCE" -o "$BINARY"
+fi
+
+exec "$BINARY" "$@"
